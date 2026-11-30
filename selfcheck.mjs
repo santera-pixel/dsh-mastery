@@ -26,7 +26,7 @@ function check(label, condition, detail) {
     return
   }
   failures += 1
-  console.log(`  FAIL ${label}${detail === undefined ? '' : ` — ${detail}`}`)
+  console.log(`  FAIL ${label}${detail === undefined ? '' : ` (${detail})`}`)
 }
 
 console.log('frontmatter')
@@ -52,7 +52,7 @@ console.log('document')
 }
 
 console.log('bundles')
-const expected = { '3dviz': 1, antislop: 6, uiux: 7, assay: 1 }
+const expected = { '3dviz': 1, antislop: 6, uiux: 7, assay: 1, maquette: 1, 'art-direction': 1, 'material-mastery': 1 }
 let total = 0
 let missing = 0
 for (const bundle of DEFAULT_BUNDLES) {
@@ -96,12 +96,13 @@ check(`bundle ids are unique`, new Set(DEFAULT_BUNDLES.map((bundle) => bundle.id
 console.log('config upgrade')
 {
   // A config.json written before this release lists only the bundles that existed then.
-  const older = DEFAULT_BUNDLES.filter((bundle) => bundle.id !== 'assay').map((bundle) => ({ id: bundle.id, root: bundle.root }))
-  const bumped = upgradeConfig(1, older)
-  check(`a v1 config gains the new bundles (${older.length} -> ${bumped.length})`, bumped.length === DEFAULT_BUNDLES.length, bumped.map((entry) => entry.id).join(','))
+  const older = DEFAULT_BUNDLES.filter((bundle) => bundle.id !== 'assay' && bundle.id !== 'maquette').map((bundle) => ({ id: bundle.id, root: bundle.root }))
+  const bumped = upgradeConfig(2, older)
+  check(`a v2 config gains the new bundles (${older.length} -> ${bumped.length})`, bumped.length === DEFAULT_BUNDLES.length, bumped.map((entry) => entry.id).join(','))
   check('the append preserves the existing order', bumped.slice(0, older.length).map((entry) => entry.id).join(',') === older.map((entry) => entry.id).join(','))
   check('an existing row is not duplicated', bumped.filter((entry) => entry.id === older[0].id).length === 1)
   check('the appended bundle keeps its local flag', bumped.find((entry) => entry.id === 'assay').local === true)
+  check('the maquette bundle is appended too', bumped.find((entry) => entry.id === 'maquette') !== undefined)
   check('a config without a version is treated as the oldest', upgradeConfig(undefined, []).length === DEFAULT_BUNDLES.length)
   const current = [{ id: 'demo', root: '/tmp/demo', label: 'Demo' }]
   check(`a v${CONFIG_VERSION} config is left alone, so a deleted bundle stays deleted`, upgradeConfig(CONFIG_VERSION, current) === current)
@@ -111,13 +112,13 @@ console.log('update text')
 {
   check(
     'a package-local bundle says it has no upstream',
-    describeUpdate({ local: true, root: '/somewhere' }) === 'authored in this package — there is no upstream to check',
+    describeUpdate({ local: true, root: '/somewhere' }) === 'authored in this package, so there is no upstream to check',
     describeUpdate({ local: true, root: '/somewhere' }),
   )
   check('a bundle that was never checked still says so', describeUpdate(null) === 'source not checked yet')
 }
 
-if (missing === 0) check(`total skills = 15 (got ${total})`, total === 15)
+if (missing === 0) check(`total skills = 18 (got ${total})`, total === 18)
 else console.log(`  note ${missing} source(s) not cloned, so the total is not asserted`)
 
 console.log(failures === 0 ? '\nall checks passed' : `\n${failures} check(s) failed`)

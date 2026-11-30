@@ -20,7 +20,7 @@ function check(label, condition, detail) {
     return
   }
   failures += 1
-  console.log(`  FAIL ${label}${detail === undefined ? '' : ` — ${detail}`}`)
+  console.log(`  FAIL ${label}${detail === undefined ? '' : ` (${detail})`}`)
 }
 
 function equal(label, actual, expected) {
@@ -76,7 +76,7 @@ console.log('describeUpdate')
   equal(
     'dirty tree, cached fetch',
     describeUpdate({ git: true, upstream: 'origin/main', behind: 2, ahead: 0, head, dirty: true, dirtyFiles: 2, fetched: false }),
-    '2 commits behind origin/main @ abc1234 (2026-11-10), 2 edited files locally — from the last fetch, not a fresh check',
+    '2 commits behind origin/main @ abc1234 (2026-11-10), 2 edited files locally (from the last fetch, not a fresh check)',
   )
   equal(
     'one edited file',

@@ -1,6 +1,6 @@
 # dsh-mastery
 
-Four chips in the DeepSeek Harness composer, immediately left of the model selector. Each chip
+Seven chips in the DeepSeek Harness composer, immediately left of the model selector. Each chip
 is a **per-chat switch** for one bundle of agent skills: click it and those skills appear in *this
 conversation's* `<available_skills>` catalog, so the model can load them with the built-in `skill`
 tool; click again and they are gone. Nothing is global, nothing is copied, and the count next to a
@@ -9,8 +9,9 @@ chip is the number of times the model actually pulled a skill body in this chat.
 Three chips point at a git clone, and each of those answers a second question: **has the skill
 source changed upstream?** The number in the arrow (`↑2`) is how many commits the bundle's clone is
 behind its upstream as of the last fetch. A background check keeps that fresh; `skill_rail` can
-fetch on demand and fast-forward. The fourth chip, **Assay**, is authored in this repository and
-ships inside the package, so it has no upstream to be behind.
+fetch on demand and fast-forward. The other four (**Assay**, **Maquette**, **Art Direction** and
+**Material Mastery**) are authored in this repository and ship inside the package, so they have no
+upstream to be behind.
 
 ![The chip row in the composer, and the update arrow](docs/rail.png)
 
@@ -43,7 +44,7 @@ The host never copies skills into the plugin. A bundle *is* a directory, typical
 else's repository clone, and the plugin reads the `SKILL.md` files from there at mount and after
 every update.
 
-## The four bundles
+## The seven bundles
 
 | Chip | Ships as | What is inside |
 | --- | --- | --- |
@@ -51,20 +52,36 @@ every update.
 | **Anti-Slop** | clone of [`miqdadbadjuber/Anti-Slop`](https://github.com/miqdadbadjuber/Anti-Slop) | The core filter plus its code, copy, layout, UI and human-writing variants. |
 | **UI/UX** | clone of [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design intelligence: styles, palettes, typography, UX rules, charts. |
 | **Assay** | [`skills/assay/`](skills/assay/SKILL.md) in this package | One skill: a procedure for work where being wrong costs something. |
+| **Maquette** | [`skills/maquette/`](skills/maquette/SKILL.md) in this package | Form before surface: reference plates, silhouette gates, a construction menu, and a Pillow measurement script. |
+| **Art Direction** | [`skills/art-direction/`](skills/art-direction/SKILL.md) in this package | The nine-field brief, three identity landmarks, a blind G4 scorer, and a delivery budget. |
+| **Material Mastery** | [`skills/material-mastery/`](skills/material-mastery/SKILL.md) in this package | Seven numbers at G5, taken the same way twice, plus the named material failure patterns. |
 
-### Assay
+### The four authored skills
 
-Assay is the only skill here not cloned from somebody else's repository. It is a synthesis of three
-public reasoning-discipline skills ([mrtooher/fable-mode](https://github.com/mrtooher/fable-mode),
-[codeclawd/fable-mode](https://github.com/codeclawd/fable-mode) and
-[chitinlabs/mythos-skill](https://github.com/chitinlabs/mythos-skill)), rewritten as one document:
-pick an intensity (most tasks are light), rotate thinking lenses until they stop changing the
-answer, act in steps whose result you observe, and close with a claim ledger that separates verified
-from unverified. It is deliberately honest about its own limits: a checklist shapes procedure, it
-does not add capability.
+None of the four is cloned from somebody else's repository. Each is written here, ships in the package,
+and is refreshed by installing the plugin rather than by fetching.
 
-Because it ships inside the package, installing the plugin always gives the current text, and
-`skill_rail` reports `authored in this package — there is no upstream to check` instead of fetching.
+- **Assay** is a synthesis of three public reasoning-discipline skills
+  ([mrtooher/fable-mode](https://github.com/mrtooher/fable-mode),
+  [codeclawd/fable-mode](https://github.com/codeclawd/fable-mode) and
+  [chitinlabs/mythos-skill](https://github.com/chitinlabs/mythos-skill)), rewritten as one document:
+  pick an intensity (most tasks are light), rotate thinking lenses until they stop changing the
+  answer, act in steps whose result you observe, and close with a claim ledger that separates verified
+  from unverified. It is deliberately honest about its own limits: a checklist shapes procedure, it
+  does not add capability.
+- **Maquette** is the form half of a 3D delivery: reference before geometry, silhouette overlap, a
+  feature ledger, a part inventory, a read test at delivery size, and a construction menu. It carries
+  `scripts/imgmeasure.py`, a Pillow-only measurement tool, so a report quotes commands and numbers
+  instead of adjectives.
+- **Art Direction** is the brief half: nine fields, three identity landmarks, a delivery budget, and a
+  blind G4 scorer who quotes the brief's own list. It also says what to do when the direction brief is
+  absent, which is nothing at all, rather than scoring a build against a brief nobody wrote.
+- **Material Mastery** is the surface half: seven numbers at G5, each taken the same way twice, and the
+  named failure patterns (painted clay, glazed ceramic, grey plastic metal) with the measurement that
+  catches each one.
+
+Because they ship inside the package, installing the plugin always gives the current text, and
+`skill_rail` reports `authored in this package, so there is no upstream to check` instead of fetching.
 
 ## Install
 
@@ -165,12 +182,12 @@ share one state object.
 `status` output, one block per bundle:
 
 ```
-ON   3Dviz (3dviz) — 1 skill: 3d-scene-builder · body loaded 2×
+ON   3Dviz (3dviz): 1 skill (3d-scene-builder) · body loaded 2×
       source: up to date with origin/main @ d077e0e (2026-09-11), 12 edited files locally
-off  Anti-Slop (antislop) — 6 skills: antislop, antislop-code, … · never loaded
+off  Anti-Slop (antislop): 6 skills (antislop, antislop-code, …) · never loaded
       source: 4 commits behind origin/main @ 41b85ed (2026-11-10)
-ON   Assay (assay) — 1 skill: assay · never loaded
-      source: authored in this package — there is no upstream to check
+ON   Assay (assay): 1 skill (assay) · never loaded
+      source: authored in this package, so there is no upstream to check
 ```
 
 ## How it works
@@ -209,6 +226,10 @@ npm pack --dry-run      # what ships
 All three suites run in CI on every push (or `npm test` locally), and CI also asserts that the
 packed tarball contains the runtime files and no tests, and that the packed entry point still
 exports `apply()`.
+
+The gates themselves were tested by running them against a real fixture and editing only where a run
+exposed a hole. That record, including the runs that failed and the bug in the measurement script that a
+re-run found, is [docs/gate-hardening.md](docs/gate-hardening.md).
 
 ## Compatibility
 

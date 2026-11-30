@@ -1,5 +1,5 @@
 // Drives the mounted host half through its real HTTP handler with a fake Cordis context and a
-// throwaway git remote — no harness, no network, no browser.
+// throwaway git remote: no harness, no network, no browser.
 //   node tests/http.mjs
 
 import { execFile } from 'node:child_process'
@@ -19,7 +19,7 @@ function check(label, condition, detail) {
     return
   }
   failures += 1
-  console.log(`  FAIL ${label}${detail === undefined ? '' : ` — ${detail}`}`)
+  console.log(`  FAIL ${label}${detail === undefined ? '' : ` (${detail})`}`)
 }
 
 function equal(label, actual, expected) {
@@ -245,14 +245,18 @@ try {
     check('pull explains why', pulled.payload.value.results[0].error.includes('no upstream'), pulled.payload.value.results[0].error)
 
     const all = await call('POST', '/dsh-mastery/updates/pull', {})
+    const results = all.payload.value.results
     check(
       'pull-all tolerates the local bundle',
-      all.payload.value.results.length === 2 && all.payload.value.results[0].ok === true && all.payload.value.results[1].ok === false,
-      JSON.stringify(all.payload.value.results),
+      results.length >= 2 &&
+        results[0].ok === true &&
+        results.slice(1).every((entry) => entry.ok === false) &&
+        results.some((entry) => (entry.error || '').includes('no upstream')),
+      JSON.stringify(results),
     )
 
     const state = await call('GET', '/dsh-mastery/state?sessionId=s1')
-    equal('chip text', state.payload.value.bundles[1].updateText, 'authored in this package — there is no upstream to check')
+    equal('chip text', state.payload.value.bundles[1].updateText, 'authored in this package, so there is no upstream to check')
 
     const toggled = await call('POST', '/dsh-mastery/toggle', { sessionId: 's1', bundleId: 'assay', enabled: true })
     equal('toggle status', toggled.status, 200)

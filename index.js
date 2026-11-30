@@ -1,4 +1,4 @@
-// dsh-mastery — host half.
+// dsh-mastery: host half.
 //
 // Owns two things the browser half cannot do itself:
 //   1. SKILL discovery. Each chip stands for one bundle (a directory that contains one or
@@ -10,7 +10,7 @@
 //
 // Why registration and not a system-prompt injection: the shipped `skill` tool reads the
 // same registry (`ctx.skills.list` / `ctx.skills.get` with `scope: exec.agent`), so a skill
-// registered into the agent layer becomes a real, loadable skill — the model sees it in
+// registered into the agent layer becomes a real, loadable skill; the model sees it in
 // `<available_skills>` and can pull the full body with one tool call.
 //
 // The browser half (<DSH_HOME> runtime route `/dsh-mastery/*`) only reads state and asks
@@ -41,7 +41,7 @@ const LEGACY_STORE_DIR = 'skillrail'
 const CONFIG_FILE = 'config.json'
 const STATE_FILE = 'state.json'
 const UPDATES_FILE = 'updates.json'
-const CONFIG_VERSION = 2
+const CONFIG_VERSION = 3
 const STATE_VERSION = 1
 const UPDATES_VERSION = 1
 
@@ -51,7 +51,7 @@ const SOURCE = 'custom'
 
 /**
  * The plugin's own directory. One bundle ships inside the package (`skills/assay`) instead of a
- * clone, so on every machine — including a fresh install and CI — that chip is always present.
+ * clone, so on every machine, including a fresh install and CI, that chip is always present.
  */
 const PACKAGE_ROOT = dirname(fileURLToPath(import.meta.url))
 
@@ -83,7 +83,7 @@ function mergeUpdateSettings(raw) {
  */
 function describeUpdate(record) {
   if (record === null || record === undefined) return 'source not checked yet'
-  if (record.local === true) return 'authored in this package — there is no upstream to check'
+  if (record.local === true) return 'authored in this package, so there is no upstream to check'
   if (record.git !== true) return `not a git checkout (${record.root})`
   const remote =
     typeof record.upstream === 'string' && record.upstream !== ''
@@ -102,7 +102,7 @@ function describeUpdate(record) {
   const headDate = head !== null && typeof head.date === 'string' ? head.date.slice(0, 10) : ''
   const at = head === null ? '' : ` @ ${head.short}${headDate === '' ? '' : ` (${headDate})`}`
   const dirty = record.dirty === true ? `, ${record.dirtyFiles} edited file${record.dirtyFiles === 1 ? '' : 's'} locally` : ''
-  const freshness = record.fetched === false ? ' — from the last fetch, not a fresh check' : ''
+  const freshness = record.fetched === false ? ' (from the last fetch, not a fresh check)' : ''
   return `${distance}${at}${dirty}${freshness}`
 }
 
@@ -163,6 +163,30 @@ const DEFAULT_BUNDLES = [
     root: join(PACKAGE_ROOT, 'skills', 'assay'),
     local: true,
   },
+  {
+    id: 'maquette',
+    label: 'Maquette',
+    title: 'Maquette',
+    blurb: 'Form before surface: reference plates, silhouette gates and a construction menu for organic shape',
+    root: join(PACKAGE_ROOT, 'skills', 'maquette'),
+    local: true,
+  },
+  {
+    id: 'art-direction',
+    label: 'Art direction',
+    title: 'Art Direction',
+    blurb: 'Brief, stylisation tiers, focal hierarchy and the scored read test',
+    root: join(PACKAGE_ROOT, 'skills', 'art-direction'),
+    local: true,
+  },
+  {
+    id: 'material-mastery',
+    label: 'Materials',
+    title: 'Material Mastery',
+    blurb: 'Value before material: albedo, roughness, texel density and the three-light test',
+    root: join(PACKAGE_ROOT, 'skills', 'material-mastery'),
+    local: true,
+  },
 ]
 
 /**
@@ -203,7 +227,7 @@ function toBundleEntry(entry) {
 }
 
 /**
- * The description of a source that owns no git state at all — a bundle shipped inside the
+ * The description of a source that owns no git state at all, a bundle shipped inside the
  * package. Written out rather than fetched so the update record has the same shape everywhere.
  */
 const EMPTY_DESCRIPTION = {
@@ -562,7 +586,7 @@ export function apply(ctx) {
         const updates = mergeUpdateSettings(parsed && parsed.updates)
         if (stale) {
           // Safe to rewrite: only the appended defaults are new, so nothing the user edited is
-          // dropped. Failing to persist is not fatal — the upgraded list is returned either way,
+          // dropped. Failing to persist is not fatal; the upgraded list is returned either way,
           // and the next mount upgrades again.
           try {
             const document = { ...parsed, version: CONFIG_VERSION, updates, bundles: bundled }
@@ -729,7 +753,7 @@ export function apply(ctx) {
   /**
    * A record is the description of the clone plus how it was obtained. `fetched` says whether
    * the remote-tracking refs were refreshed in this check, which is the difference between
-   * "0 behind" and "0 behind as of the last fetch" — only the first one means up to date.
+   * "0 behind" and "0 behind as of the last fetch": only the first one means up to date.
    */
   function stampRecord(bundle, described, extra) {
     return {
@@ -784,7 +808,7 @@ export function apply(ctx) {
 
   /**
    * git writes FETCH_HEAD and touches the index, so two overlapping calls in the same clone can
-   * interleave — a background check racing a pull makes `pull` fail with "Cannot fast-forward to
+   * interleave: a background check racing a pull makes `pull` fail with "Cannot fast-forward to
    * multiple branches". Every fetch and pull therefore goes through this queue; the read-only
    * describe calls stay direct so they never wait behind the network.
    */
@@ -804,7 +828,7 @@ export function apply(ctx) {
     const timeout = options.timeout
     const network = options.network === true
     // A package-local bundle has no history to be behind, so there is nothing to fetch and the
-    // record says so with no error attached — an error would read as a broken checkout.
+    // record says so with no error attached; an error would read as a broken checkout.
     if (bundle.local === true) {
       return stampRecord(bundle, EMPTY_DESCRIPTION, {
         fetched: false,
@@ -1278,10 +1302,10 @@ export function apply(ctx) {
       const status = bundle.enabled ? 'ON ' : 'off'
       const detail =
         bundle.skills.length > 0
-          ? `${bundle.skills.length} skill${bundle.skills.length === 1 ? '' : 's'}: ${bundle.skills.join(', ')}`
+          ? `${bundle.skills.length} skill${bundle.skills.length === 1 ? '' : 's'} (${bundle.skills.join(', ')})`
           : bundle.error || 'no skills discovered'
       const runs = bundle.uses > 0 ? ` · body loaded ${bundle.uses}\u00d7` : ' · never loaded'
-      lines.push(`${status}  ${bundle.label} (${bundle.id}) — ${detail}${runs}`)
+      lines.push(`${status}  ${bundle.label} (${bundle.id}): ${detail}${runs}`)
       lines.push(`      source: ${describeUpdate(bundle.update)}`)
     }
     if (value.proof !== undefined && value.proof !== null) {
@@ -1360,7 +1384,7 @@ export function apply(ctx) {
   /**
    * Count real `skill` tool loads. A model that only *sees* a skill in the catalog has not
    * used it; this counts the moment it pulls the body, which is the only unambiguous proof.
-   * The listener is synchronous on purpose — `tools/result` is an emit feed and must not
+   * The listener is synchronous on purpose: `tools/result` is an emit feed and must not
    * delay the turn.
    */
   function skillNameOf(args) {
