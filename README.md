@@ -11,9 +11,16 @@ A skill that is on carries a slow pulsing ring. The number next to its name is h
 model actually opened that skill in this chat, so you can tell a skill it used from a skill it
 ignored.
 
-![The skills list in the composer, and the update arrow](docs/rail.png)
+![The Skills button in the composer, showing 7 of 10 bundles on](docs/composer.png)
 
-> The image above is drawn by [`docs/rail.py`](docs/rail.py), not a screenshot of a live GUI.
+That is a real screenshot: the button sits between the permission picker and the effort pill, and
+the number is how many bundles are on in that chat.
+
+![The open list: a bundle expanded to its skills, two more collapsed](docs/rail.png)
+
+> The second image is drawn by [`docs/rail.py`](docs/rail.py), not a screenshot. It shows the shape
+> of the open list, including the pulsing ring on a skill that is on and the `↑2` on a bundle whose
+> clone is two commits behind.
 
 ## A switch is an offer, not an order
 
