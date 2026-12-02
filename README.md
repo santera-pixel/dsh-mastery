@@ -11,7 +11,7 @@ A skill that is on carries a slow pulsing ring. The number next to its name is h
 model actually opened that skill in this chat, so you can tell a skill it used from a skill it
 ignored.
 
-![The Skills button in the composer, showing 7 of 10 bundles on](docs/composer.png)
+![The Skills button in the composer, showing 7 bundles on](docs/composer.png)
 
 That is a real screenshot: the button sits between the permission picker and the effort pill, and
 the number is how many bundles are on in that chat.
@@ -39,7 +39,7 @@ model what to do. A bundle that is merely on leaves it to guess from a one-line 
 | Piece | What it does |
 | --- | --- |
 | **The list** | One button in the composer. It opens a panel that floats above the chat, so the composer row cannot clip it. |
-| **Collapse** | Every bundle starts closed, showing its name, how many skills it holds, and its switch. Click the header to open it, click again to close. Ten bundles hold 39 skills, so the list stays short until you want detail. |
+| **Collapse** | Every bundle starts closed, showing its name, how many skills it holds, and its switch. Click the header to open it, click again to close. Eleven bundles hold 40 skills, so the list stays short until you want detail. |
 | **Switch** | Adds or removes a bundle's skills for this conversation. The model sees the change on its next step, not next session. |
 | **Aura** | A skill whose bundle is on pulses slowly. If your system asks for reduced motion, it holds a steady glow instead. |
 | **Count** | Counts real use. It goes up only when the model actually opens a skill, and it is shown per skill. |
@@ -49,9 +49,9 @@ model what to do. A bundle that is merely on leaves it to guess from a one-line 
 The plugin never copies skills into itself. A bundle is a directory, usually somebody else's
 repository clone, and the plugin reads the `SKILL.md` files from there.
 
-## The ten bundles
+## The eleven bundles
 
-Six are clones of other people's repositories. Four are written here and ship inside the package.
+Seven are clones of other people's repositories. Four are written here and ship inside the package.
 
 | Bundle | Where it comes from | What is inside |
 | --- | --- | --- |
@@ -61,6 +61,7 @@ Six are clones of other people's repositories. Four are written here and ship in
 | **Taste** | [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill) | Design taste for front-end work, with a real browser gate. |
 | **3D Web** | [`Moh4696/open-3d-skills`](https://github.com/Moh4696/open-3d-skills) | three.js scenes, scroll films, exploded views, render reels, frame capture. |
 | **Cinematic** | [`Moh4696/cinematic-skill`](https://github.com/Moh4696/cinematic-skill) | Narrated documentary films rendered with Skia and Python. |
+| **Anatomy** | [`wheresryan22/anatomy`](https://github.com/wheresryan22/anatomy) | Isometric SVG figures where the machine is the explanation, with a geometry audit that fails the build. |
 | **Assay** | [`skills/assay/`](skills/assay/SKILL.md) | A procedure for work where being wrong costs something. |
 | **Maquette** | [`skills/maquette/`](skills/maquette/SKILL.md) | Form before surface: reference plates, silhouette gates, a construction menu, a measurement script. |
 | **Art Direction** | [`skills/art-direction/`](skills/art-direction/SKILL.md) | The nine-field brief, three identity landmarks, a blind scorer, a delivery budget. |
@@ -120,7 +121,7 @@ can point them at any clone of a skills repository:
 
 ```json
 {
-  "version": 4,
+  "version": 5,
   "updates": { "autoCheck": true, "autoPull": false, "intervalHours": 6, "timeoutSeconds": 60 },
   "bundles": [
     {
@@ -134,11 +135,11 @@ can point them at any clone of a skills repository:
 }
 ```
 
-A `config.json` from an older release (`"version": 1`, `2` or `3`) is upgraded once on mount. Bundles
-it has never seen are appended, everything you edited stays as it is, and the file is rewritten at
-version 4. After that the list is yours, and a bundle you delete stays deleted.
+A `config.json` from an older release (`"version": 1`, `2`, `3` or `4`) is upgraded once on mount.
+Bundles it has never seen are appended, everything you edited stays as it is, and the file is
+rewritten at version 5. After that the list is yours, and a bundle you delete stays deleted.
 
-By default the six clones are expected under `<DSH_HOME>/mastery/sources/`. Setting
+By default the seven clones are expected under `<DSH_HOME>/mastery/sources/`. Setting
 `DSH_MASTERY_SOURCES` overrides that base directory for all of them:
 
 ```bash
@@ -148,6 +149,7 @@ git clone https://github.com/jakubkrehel/skills                 "$DSH_HOME/maste
 git clone https://github.com/Leonxlnx/taste-skill               "$DSH_HOME/mastery/sources/taste-skill"
 git clone https://github.com/Moh4696/open-3d-skills             "$DSH_HOME/mastery/sources/open-3d-skills"
 git clone https://github.com/Moh4696/cinematic-skill            "$DSH_HOME/mastery/sources/cinematic-skill"
+git clone https://github.com/wheresryan22/anatomy               "$DSH_HOME/mastery/sources/anatomy"
 ```
 
 An existing `config.json` always wins over the defaults, so an install that already points somewhere
@@ -155,7 +157,7 @@ else is never moved.
 
 ## Do the skills update themselves?
 
-No. The six clone-backed sources are ordinary git clones on disk. The plugin reads them and never
+No. The seven clone-backed sources are ordinary git clones on disk. The plugin reads them and never
 rewrites them on its own. The four written bundles ship in the package and have no upstream at all.
 
 What it does instead:

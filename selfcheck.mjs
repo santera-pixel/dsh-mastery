@@ -59,6 +59,7 @@ const expected = {
   taste: 1,
   '3dweb': 9,
   cinematic: 1,
+  anatomy: 1,
   assay: 1,
   maquette: 1,
   'art-direction': 1,

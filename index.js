@@ -41,7 +41,7 @@ const LEGACY_STORE_DIR = 'skillrail'
 const CONFIG_FILE = 'config.json'
 const STATE_FILE = 'state.json'
 const UPDATES_FILE = 'updates.json'
-const CONFIG_VERSION = 4
+const CONFIG_VERSION = 5
 const STATE_VERSION = 1
 const UPDATES_VERSION = 1
 
@@ -175,6 +175,13 @@ const DEFAULT_BUNDLES = [
     title: 'Cinematic',
     blurb: 'Narrated documentary films rendered with Skia and Python',
     root: join(DEFAULT_SOURCE_BASE, 'cinematic-skill'),
+  },
+  {
+    id: 'anatomy',
+    label: 'Anatomy',
+    title: 'Anatomy',
+    blurb: 'Explanatory isometric figures: a real machine whose working is the idea, with a geometry audit',
+    root: join(DEFAULT_SOURCE_BASE, 'anatomy'),
   },
   {
     id: 'assay',
