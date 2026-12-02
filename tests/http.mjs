@@ -62,11 +62,18 @@ try {
   await run('git', ['-C', clone, 'config', 'user.email', 'test@example.invalid'])
   await run('git', ['-C', clone, 'config', 'user.name', 'Test'])
 
+  // The store directory is resolved from DSH_HOME when apply() runs, so it is set before import.
+  // The import comes first because the fixture config has to carry the current CONFIG_VERSION:
+  // an older version would make upgradeConfig append every default bundle, and this fixture is
+  // about the local-bundle path, not the upgrade path (selfcheck.mjs covers that one).
+  process.env.DSH_HOME = home
+  const plugin = await import('../index.js')
+
   await writeFile(
     join(home, 'mastery', 'config.json'),
     JSON.stringify(
       {
-        version: 2,
+        version: plugin.CONFIG_VERSION,
         updates: { autoCheck: false, autoPull: false, intervalHours: 6, timeoutSeconds: 20 },
         bundles: [
           { id: 'demo', label: 'Demo', title: 'Demo bundle', blurb: 'Fixture', root: clone },
@@ -79,10 +86,6 @@ try {
       2,
     ),
   )
-
-  // The store directory is resolved from DSH_HOME when apply() runs, so it is set before import.
-  process.env.DSH_HOME = home
-  const plugin = await import('../index.js')
 
   const routes = []
   const tools = []

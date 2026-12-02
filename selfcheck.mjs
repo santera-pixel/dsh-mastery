@@ -52,7 +52,18 @@ console.log('document')
 }
 
 console.log('bundles')
-const expected = { '3dviz': 1, antislop: 6, uiux: 7, assay: 1, maquette: 1, 'art-direction': 1, 'material-mastery': 1 }
+const expected = {
+  '3dviz': 1,
+  antislop: 7,
+  interface: 16,
+  taste: 1,
+  '3dweb': 9,
+  cinematic: 1,
+  assay: 1,
+  maquette: 1,
+  'art-direction': 1,
+  'material-mastery': 1,
+}
 let total = 0
 let missing = 0
 for (const bundle of DEFAULT_BUNDLES) {
@@ -118,7 +129,9 @@ console.log('update text')
   check('a bundle that was never checked still says so', describeUpdate(null) === 'source not checked yet')
 }
 
-if (missing === 0) check(`total skills = 18 (got ${total})`, total === 18)
+// Derived from `expected`, so adding a bundle cannot leave this number stale again.
+const wantTotal = Object.values(expected).reduce((sum, count) => sum + count, 0)
+if (missing === 0) check(`total skills = ${wantTotal} (got ${total})`, total === wantTotal)
 else console.log(`  note ${missing} source(s) not cloned, so the total is not asserted`)
 
 console.log(failures === 0 ? '\nall checks passed' : `\n${failures} check(s) failed`)

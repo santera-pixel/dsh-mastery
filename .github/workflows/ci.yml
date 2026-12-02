@@ -34,6 +34,9 @@ jobs:
       - name: Every route, against a fake host context
         run: node tests/http.mjs
 
+      - name: The browser half, against a fake React
+        run: node tests/client.mjs
+
       - name: Pack the plugin
         run: npm pack --silent
 

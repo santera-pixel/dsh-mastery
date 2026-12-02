@@ -38,7 +38,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node selfcheck.mjs && node tests/updates.mjs && node tests/http.mjs"
+    "test": "node selfcheck.mjs && node tests/updates.mjs && node tests/http.mjs && node tests/client.mjs"
   },
   "keywords": [
     "dsh",

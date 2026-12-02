@@ -41,7 +41,7 @@ const LEGACY_STORE_DIR = 'skillrail'
 const CONFIG_FILE = 'config.json'
 const STATE_FILE = 'state.json'
 const UPDATES_FILE = 'updates.json'
-const CONFIG_VERSION = 3
+const CONFIG_VERSION = 4
 const STATE_VERSION = 1
 const UPDATES_VERSION = 1
 
@@ -149,11 +149,32 @@ const DEFAULT_BUNDLES = [
     root: join(DEFAULT_SOURCE_BASE, 'Anti-Slop'),
   },
   {
-    id: 'uiux',
-    label: 'UI/UX',
-    title: 'UI/UX Pro Max',
-    blurb: 'Design intelligence: styles, palettes, typography, UX rules, charts',
-    root: join(DEFAULT_SOURCE_BASE, 'ui-ux-pro-max-skill'),
+    id: 'interface',
+    label: 'Interface',
+    title: 'Interface Craft',
+    blurb: 'Interface craft: layout, type, colour, motion and component decisions with exact values',
+    root: join(DEFAULT_SOURCE_BASE, 'jakubkrehel-skills'),
+  },
+  {
+    id: 'taste',
+    label: 'Taste',
+    title: 'Design Taste',
+    blurb: 'Design taste for front-end work: anti-slop site building with a real browser gate',
+    root: join(DEFAULT_SOURCE_BASE, 'taste-skill'),
+  },
+  {
+    id: '3dweb',
+    label: '3D Web',
+    title: '3D Web',
+    blurb: '3D on the web: three.js scenes, scroll films, exploded views and render reels',
+    root: join(DEFAULT_SOURCE_BASE, 'open-3d-skills'),
+  },
+  {
+    id: 'cinematic',
+    label: 'Cinematic',
+    title: 'Cinematic',
+    blurb: 'Narrated documentary films rendered with Skia and Python',
+    root: join(DEFAULT_SOURCE_BASE, 'cinematic-skill'),
   },
   {
     id: 'assay',
