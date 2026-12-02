@@ -1,10 +1,10 @@
 // dsh-mastery: host half.
 //
 // Owns two things the browser half cannot do itself:
-//   1. SKILL discovery. Each chip stands for one bundle (a directory that contains one or
+//   1. SKILL discovery. Each bundle stands for one directory that contains one or
 //      more `SKILL.md` documents). Discovery walks that directory, parses the YAML
 //      frontmatter and keeps the body in memory.
-//   2. Per-session activation. Toggling a chip registers every skill of that bundle into
+//   2. Per-session activation. Toggling a bundle registers every skill of it into
 //      THAT agent's layer (`agent.ctx.skills.register`), so the skill catalog the model
 //      receives is changed for this chat only. The disposer removes it again.
 //
@@ -51,14 +51,14 @@ const SOURCE = 'custom'
 
 /**
  * The plugin's own directory. One bundle ships inside the package (`skills/assay`) instead of a
- * clone, so on every machine, including a fresh install and CI, that chip is always present.
+ * clone, so on every machine, including a fresh install and CI, that bundle is always present.
  */
 const PACKAGE_ROOT = dirname(fileURLToPath(import.meta.url))
 
 /**
  * Update-check defaults. `autoCheck` fetches in the background on mount (git is cheap, and a
  * stale badge is worse than none); `autoPull` stays off because a fast-forward rewrites what the
- * model reads the next time a chip is switched on.
+ * model reads the next time a bundle is switched on.
  */
 const DEFAULT_UPDATES = { autoCheck: true, autoPull: false, intervalHours: 6, timeoutSeconds: 60 }
 
@@ -79,7 +79,7 @@ function mergeUpdateSettings(raw) {
 
 /**
  * One sentence about a bundle's source: where it comes from, how far behind it is, and whether
- * the answer is fresh. Shared by the tool output and the chip title so the two cannot disagree.
+ * the answer is fresh. Shared by the tool output and the row title so the two cannot disagree.
  */
 function describeUpdate(record) {
   if (record === null || record === undefined) return 'source not checked yet'
@@ -128,8 +128,8 @@ const DEFAULT_SOURCE_BASE =
   (process.env.DSH_MASTERY_SOURCES || '').trim() !== '' ? (process.env.DSH_MASTERY_SOURCES || '').trim() : join(dshHome(), STORE_DIR, 'sources')
 
 /**
- * The chips. `root` is a directory to scan; every `SKILL.md` below it becomes part of the bundle.
- * Order here is the order of the chips. `local: true` marks a bundle that is authored here and
+ * The bundles. `root` is a directory to scan; every `SKILL.md` below it becomes part of it.
+ * Order here is the order of the list. `local: true` marks a bundle that is authored here and
  * shipped inside the package: it has no git history of its own, so `updates` reports it instead
  * of fetching, and `update` leaves it alone.
  */
@@ -1039,7 +1039,7 @@ export function apply(ctx) {
     if (typeof autoCheckTimer.unref === 'function') autoCheckTimer.unref()
   }
 
-  /** What /updates and the chips show: the cache, plus whether it is worth a new fetch. */
+  /** What /updates and the list show: the cache, plus whether it is worth a new fetch. */
   async function updatesPayload() {
     await loadUpdates()
     const resolved = await catalog()

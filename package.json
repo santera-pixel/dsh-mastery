@@ -1,7 +1,7 @@
 {
   "name": "dsh-mastery",
   "version": "1.2.0",
-  "description": "Toggle chips beside the model selector: each adds or removes a skill bundle from the current chat's skill catalog, and each git-backed chip shows whether its source has new commits upstream.",
+  "description": "A Skills button in the composer: switch a bundle of agent skills on for one chat, and see which ones the model actually opened.",
   "type": "module",
   "main": "index.js",
   "exports": {
